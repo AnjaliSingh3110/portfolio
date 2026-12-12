@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CA2 - Components and Features - Anjali Singh</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+
+<body class="container py-5">
+  <h1>CA2: Components and Features</h1>
+  <p>Anjali Singh, X00195785</p>
+  <p><strong>Live website URL:</strong> <a href="https://anjalisingh3110.github.io/portfolio//">https://anjalisingh3110.github.io/portfolio//</a></p>
+  <p><a href="index.html">Open the portfolio</a></p>
+
+  <h2 class="mt-5">1. Bootstrap components used</h2>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr><th>Component</th><th>Where on my page</th><th>Why (UX reason)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Navbar and Collapse</td><td>Top of the page</td><td>The menu is always in the same place (Nielsen 4). On phones it becomes a hamburger menu, so nothing is removed.</td></tr>
+        <tr><td>Scrollspy</td><td>Navbar links</td><td>Highlights the section being read (Nielsen 1, visibility of system status).</td></tr>
+        <tr><td>Grid</td><td>Every section</td><td>Columns sit side by side on desktop and stack on a phone (responsive design).</td></tr>
+        <tr><td>Buttons</td><td>Hero, contact, projects</td><td>One filled button and one outline button show which action matters most (clear primary actions).</td></tr>
+        <tr><td>Cards</td><td>About, projects, hobbies</td><td>Cards that look the same are seen as one group (Gestalt similarity).</td></tr>
+        <tr><td>Nav tabs</td><td>Education</td><td>Shows one year at a time (progressive disclosure).</td></tr>
+        <tr><td>Tables</td><td>Education</td><td>Each year is its own table with a caption and column headings, and the single-letter grades are centred (Table Design).</td></tr>
+        <tr><td>Button group</td><td>Projects filter</td><td>Employers can jump to the year they want (Nielsen 7).</td></tr>
+        <tr><td>Colour modes (data-bs-theme)</td><td>Pull-cord, contact section</td><td>The user picks light or dark, whichever is easier to read (Nielsen 3, user control).</td></tr>
+        <tr><td>Badges</td><td>Projects, experience, skills</td><td>Short labels are quick to scan.</td></tr>
+        <tr><td>List group</td><td>Achievements</td><td>Keeps related items close together (Gestalt proximity).</td></tr>
+        <tr><td>Forms and validation</td><td>Contact</td><td>Three required fields, with plain error messages beside each one (Nielsen 9).</td></tr>
+        <tr><td>Spinner</td><td>Send button</td><td>Shows that something is happening (loading state, Nielsen 1).</td></tr>
+        <tr><td>Alerts</td><td>Under the contact form</td><td>Tells the user if the message worked and what to do next (success state).</td></tr>
+        <tr><td>Modal</td><td>Contact Me buttons</td><td>Gives contact details without leaving the page. Closes with X, Close or Esc (Nielsen 3).</td></tr>
+        <tr><td>Bootstrap Icons</td><td>Whole page</td><td>Familiar icons with text labels (Nielsen 6, recognition).</td></tr>
+        <tr><td>Utilities and helpers</td><td>Whole page</td><td>Consistent spacing, plus a skip link for keyboard users (WCAG).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-5">2. JavaScript and dynamic features</h2>
+  <ol>
+    <li><strong>Projects (dynamic content).</strong> Projects are stored in an array of objects. JavaScript filters them by year and search text, then builds a card for each one. If nothing matches, it shows a message and a "Show all projects" button.</li>
+    <li><strong>Contact form.</strong> JavaScript checks each field when the visitor leaves it and shows errors beside it. Send shows a spinner, then opens the visitor's email app with the message ready. Nothing typed is lost unless the visitor clears the form.</li>
+    <li><strong>Bullet graphs.</strong> An IntersectionObserver fills in each bar when it scrolls onto the screen.</li>
+    <li><strong>Doors.</strong> Each door is a button. Clicking one swings it open and filters the projects by year, using the same function as the filter buttons.</li>
+    <li><strong>Light switch.</strong> Pulling the cord changes Bootstrap's data-bs-theme between light and dark, and localStorage remembers the choice.</li>
+    <li><strong>Rolling year.</strong> An IntersectionObserver checks which timeline item is on screen and rolls the big year to match.</li>
+    <li><strong>Small extras.</strong> Flipping job title, clock, back-to-top button, copy email button, mobile menu that closes after a click, and automatic footer year.</li>
+  </ol>
+
+  <h2 class="mt-5">3. Class theory applied</h2>
+  <p><strong>Nielsen's heuristics</strong> guided the feedback, error messages and consistent design. <strong>Gestalt laws</strong> appear in the matching cards (similarity), grouped content (proximity), large name (focal point), one colour per year on the doors and project cards (similarity) and the dark contact section against the light page (figure/ground). I used <strong>UI patterns</strong> such as progressive disclosure, <strong>Modern Web UX</strong> for responsive layout, keyboard focus and empty states, <strong>Table Design</strong> for the grade tables, and <strong>bullet graphs</strong> for my skills because they use little space and their grey bands do not depend on colour.</p>
+
+  <h2 class="mt-5">4. Design inspiration</h2>
+  <p>The doors, pull-cord, notepad and timeline ideas were inspired by <a href="https://www.instagram.com/p/DfOlH9biEBI/">a portfolio shared by rishithakor.creates on Instagram</a>.</p>
+</body>
+
+</html>

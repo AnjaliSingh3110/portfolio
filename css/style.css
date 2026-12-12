@@ -1,0 +1,568 @@
+/* ---------- 1. My colours ---------- */
+:root {
+  --brand: #a3195b;          /* main colour: berry */
+  --brand-dark: #7d1146;     /* darker version for hover */
+}
+
+/* Light mode: cream paper */
+[data-bs-theme="light"] {
+  --bs-body-bg: #f3eee4;
+  --bs-body-color: #1d1b1a;
+  --bs-secondary-color: #655e55;
+  --bs-border-color: #d8d0c2;
+  --card: #fbf8f2;
+  --brand-text: #a3195b;     /* brand colour for text */
+}
+
+/* Dark mode: lights off */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #14181c;
+  --bs-body-color: #f1ece3;
+  --bs-secondary-color: #a9afb3;
+  --bs-border-color: #39424a;
+  --card: #20272d;
+  --brand-text: #f58fbd;     /* lighter pink, so it is readable on dark */
+}
+
+/* ---------- 2. General ---------- */
+html {
+  scroll-behavior: smooth;      /* menu clicks glide */
+}
+
+body {
+  transition: background-color 0.5s, color 0.5s;   /* lights fade on and off */
+}
+
+section {
+  scroll-margin-top: 56px;      /* stops the fixed navbar covering headings */
+  min-height: 50vh;             /* short sections still fill half the screen */
+}
+
+h1,
+h2,
+h3,
+.navbar-brand,
+.story-year {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 700;
+}
+
+a {
+  color: var(--brand-text);
+}
+
+:focus-visible {
+  outline: 3px solid #ffc107;      /* yellow outline for keyboard users */
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #1d1b1a;   /* dark edge, so yellow shows on cream */
+}
+
+/* The skip link must sit above the fixed navbar when it appears */
+.skip-link:focus {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: var(--card);
+}
+
+.card {
+  --bs-card-bg: var(--card);
+}
+
+.list-group {
+  --bs-list-group-bg: var(--card);
+}
+
+
+/* ---------- 3. Navbar ---------- */
+#mainNav {
+  background: var(--bs-body-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+  transition: background-color 0.5s;
+}
+
+#mainNav .nav-link {
+  border-bottom: 3px solid transparent;
+}
+
+#mainNav .nav-link.active {     /* the section you are reading */
+  border-bottom-color: var(--brand-text);
+}
+
+.clock {
+  padding: 4px 14px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 50px;
+  font-size: 0.8rem;
+}
+
+/* ---------- 4. Bootstrap buttons and tabs in my colour ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-text);
+  --bs-btn-border-color: var(--brand-text);
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: var(--brand);
+  --bs-btn-active-border-color: var(--brand);
+}
+
+.btn-link {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-hover-color: var(--brand-text);
+}
+
+.nav-tabs {
+  --bs-nav-link-color: var(--brand-text);
+  --bs-nav-link-hover-color: var(--brand-text);
+}
+
+/* ---------- 5. Pull-cord (light switch) ---------- */
+#lightCord {
+  position: absolute;
+  top: 56px;
+  right: 16px;
+  z-index: 1020;                /* just under the navbar */
+  width: 44px;
+  padding: 0 0 10px;
+  border: 0;
+  background: none;
+  transform-origin: top;
+  transition: transform 0.2s;
+}
+
+#lightCord:hover {
+  transform: rotate(4deg);
+}
+
+#lightCord.pulled {
+  transform: translateY(16px);
+}
+
+.cord-line {
+  display: block;
+  width: 2px;
+  height: 60px;
+  margin: -16px auto 0;         /* starts behind the navbar */
+  background: var(--bs-secondary-color);
+}
+
+.cord-handle {
+  display: block;
+  width: 14px;
+  height: 26px;
+  margin: 0 auto;
+  border-radius: 40% 40% 50% 50%;
+  background: linear-gradient(to right, #8a6414, #f0cf74, #8a6414);
+}
+
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  min-height: 100vh;
+  padding-top: 80px;            /* room for the navbar */
+}
+
+.hero h1,
+.hero h2 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero-photo {                   /* arch shape, like my doors */
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 400px 400px 0 0;
+}
+
+.hero-strip {
+  border-top: 1px solid var(--bs-border-color);
+  font-size: 0.85rem;
+}
+
+/* The notepad */
+.notepad {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: 1.9em;
+  margin: 0.5em 0 0.8em;
+  font-size: 0.7em;
+  perspective: 800px;           /* makes the flip look 3D */
+  transform: rotate(-2deg);
+}
+
+.notepad-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0.15em 0.6em 0;
+  border-radius: 10px;
+  background: white;
+  color: #1d1b1a;
+  box-shadow: 0 4px 0 #cfc8bc, 0 8px 0 #2b2826, 0 18px 30px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.notepad-page.flip {            /* the top page swings up over the rings */
+  transform-origin: top;
+  transform: rotateX(110deg);
+  opacity: 0;
+  transition: transform 0.6s ease-in, opacity 0.2s 0.4s;
+}
+
+.notepad-rings {                /* a row of metal rings */
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  right: 24px;
+  height: 24px;
+  background: repeating-linear-gradient(to right, #77716a 0 3px, #d9d4cc 3px 6px, transparent 6px 40px);
+}
+
+
+/* ---------- 7. Section titles ---------- */
+.section-title {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 5vw, 3.2rem);   /* grows with the screen */
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {                      /* small label above a big title */
+  margin-bottom: 0.5rem;
+  color: var(--bs-secondary-color);
+}
+
+.eyebrow::before {              /* the dot */
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--brand-text);
+}
+
+.fact-card i,
+.contact-list i,
+.achievements i {
+  color: var(--brand-text);
+}
+
+.grades-table {
+  max-width: 640px;
+}
+
+
+/* ---------- 8. Doors ---------- */
+/* One colour per year, used on the doors AND the project cards */
+.door-4 { --door: #a3195b; }
+.door-3 { --door: #1d6b66; }
+.door-2 { --door: #ad4f14; }
+.door-all { --door: #45456b; }
+
+.doors {
+  border-bottom: 10px solid var(--bs-border-color);   /* the floor */
+}
+
+.door {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 1 / 2;
+  margin: 0 auto;
+  padding: 0;
+  border: 8px solid var(--bs-border-color);           /* the door frame */
+  border-bottom: 0;
+  border-radius: 200px 200px 0 0;
+  background: none;
+  perspective: 900px;           /* makes the swing look 3D */
+}
+
+.door-inside {                  /* the dark room behind */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;    /* icon on the right, clear of the open door */
+  padding-right: 14%;
+  border-radius: 200px 200px 0 0;
+  background: #0c0f12;
+  color: #f0cf74;
+  font-size: 2.5rem;
+}
+
+.door-panel {                   /* the part that swings */
+  position: absolute;
+  inset: 0;
+  border-radius: 200px 200px 0 0;
+  background: repeating-linear-gradient(to right, rgba(0, 0, 0, 0.14) 0 2px, transparent 2px 9px), var(--door);
+  transform-origin: left;       /* hinges on the left */
+  transition: transform 0.6s;
+}
+
+.door:hover .door-panel,
+.door:focus-visible .door-panel {
+  transform: rotateY(-25deg);
+}
+
+.door.open .door-panel {
+  transform: rotateY(-65deg);
+}
+
+.door-plate {                   /* the gold name plate */
+  position: absolute;
+  top: 28%;
+  left: 14%;
+  right: 14%;
+  padding: 6px 2px;
+  background: linear-gradient(135deg, #c9992f, #f6dd92, #c9992f);
+  color: #2a1d02;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.door-handle {
+  position: absolute;
+  top: 58%;
+  right: 12%;
+  width: 34px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(#f6dd92, #b07f1c);
+}
+
+#projectTools {
+  scroll-margin-top: 80px;
+}
+
+.search-box {
+  max-width: 280px;
+}
+
+
+/* ---------- 9. Project cards ---------- */
+.project-card {
+  min-height: 340px;
+  margin-bottom: 1.5rem;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.tech-badge {
+  border: 1px solid var(--bs-border-color);
+  color: var(--bs-body-color);
+  font-weight: 500;
+}
+
+.year-badge {
+  background: var(--door);
+}
+
+.project-picture {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 160px;
+  background: var(--door);
+}
+
+.project-arch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55%;
+  max-width: 220px;
+  height: 80%;
+  border-radius: 200px 200px 0 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 4rem;
+}
+
+/* On tablet and desktop the cards stack on top of each other as you scroll */
+@media (min-width: 768px) {
+  .project-card {
+    position: sticky;
+    top: calc(80px + var(--i) * 14px);
+  }
+}
+
+
+/* ---------- 10. Timeline ---------- */
+.story-year {
+  font-size: clamp(5rem, 14vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.digit {                        /* a window one number tall */
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.strip {                        /* the numbers 0-9 in a column */
+  display: block;
+  transition: transform 0.8s;
+}
+
+.timeline {
+  border-left: 2px solid var(--bs-border-color);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 3rem 2rem;
+}
+
+.timeline-item::before {        /* the dot on the line */
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand-text);
+}
+
+@media (min-width: 992px) {
+  .story-side {                 /* stays still while the timeline scrolls */
+    position: sticky;
+    top: 110px;
+  }
+
+  .timeline-item {
+    min-height: 45vh;
+  }
+
+  .timeline-item:last-child {
+    min-height: 0;
+  }
+
+  #lightCord {                  /* the cord follows you on big screens */
+    position: fixed;
+  }
+
+  .cord-line {
+    height: 110px;
+  }
+}
+
+
+/* ---------- 11. Bullet graphs ---------- */
+.bullet-graph {
+  position: relative;
+  height: 18px;
+  /* three shades of grey: Beginner 0-50, Good 50-75, Expert 75-100 */
+  background: linear-gradient(to right,
+    #b5b5b5 0%, #b5b5b5 50%,
+    #d0d0d0 50%, #d0d0d0 75%,
+    #e8e8e8 75%, #e8e8e8 100%);
+}
+
+.bullet-bar {                   /* my level */
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 0;                     /* JavaScript sets the real width */
+  height: 6px;
+  background: #222222;
+  transition: width 1s;
+}
+
+.bullet-target {                /* graduate level */
+  position: absolute;
+  top: 2px;
+  width: 3px;
+  height: 14px;
+  background: black;            /* JavaScript sets its left position */
+}
+
+
+/* ---------- 12. Contact (always dark) ---------- */
+#contact {
+  border-radius: 40px;
+  background: #1f1420;
+  color: var(--bs-body-color);
+}
+
+#contact .form-control {
+  scroll-margin-top: 120px;     /* stops the navbar covering a box with an error */
+}
+
+
+/* ---------- 13. Hobbies ---------- */
+#hobbies {
+  min-height: 65vh;             /* so the last menu link can light up */
+}
+
+.hobby-card i {
+  color: var(--brand-text);
+}
+
+/* ---------- 14. Back-to-top button ---------- */
+#backToTop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1020;
+  display: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+#backToTop.show {
+  display: block;
+}
+
+
+/* ---------- 15. Mobile ---------- */
+@media (max-width: 767.98px) {
+  .search-box {
+    max-width: 100%;
+  }
+
+  .hero-photo {
+    max-width: 240px;
+  }
+
+  .door {
+    max-width: 120px;
+  }
+
+  .door-plate {
+    left: 4%;
+    right: 4%;
+  }
+}
+
+/* ---------- 16. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
