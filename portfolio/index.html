@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Anjali Singh, Computing with Cloud student at TU Dublin.">
+  <title>Anjali Singh | Student Portfolio</title>
+  <!-- Bootstrap, then icons, then my own CSS last so my styles win -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<!-- Scrollspy: a menu link lights up when its section crosses a line about a third of the way down the screen -->
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="-35% 0px -60%" data-bs-threshold="0,0.1">
+
+  <!-- Skip link: only appears when a keyboard user presses Tab -->
+  <a href="#main" class="visually-hidden-focusable skip-link">Skip to main content</a>
+
+    <!-- STEP 4: NAVIGATION BAR -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top" aria-label="Main menu">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Anjali Singh</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open or close the menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
+        </ul>
+        <!-- Clock: script.js fills this in -->
+        <span class="clock ms-3 d-none d-xl-inline-block">Dublin <strong id="clockTime"></strong> &middot; <span id="clockDate"></span></span>
+      </div>
+    </div>
+  </nav>
+    <!-- Pull-cord: switches between light and dark mode -->
+  <button type="button" id="lightCord" aria-label="Dark mode" aria-pressed="false" title="Pull to switch the lights">
+    <span class="cord-line"></span>
+    <span class="cord-handle"></span>
+  </button>
+
+
+  <main id="main" tabindex="-1">
+
+  
+    <!-- ========== STEP 5: HERO ========== -->
+    <section id="home" class="hero d-flex flex-column">
+      <div class="container flex-grow-1 d-flex">
+        <div class="row align-items-center g-4 flex-grow-1">
+          <div class="col-md-7">
+            <p class="eyebrow">Computing with Cloud student</p>
+            <h1 class="display-4 mb-0">Hi, I'm Anjali Singh.</h1>
+            <h2 class="display-4">
+              <span class="text-body-secondary">I am a</span>
+              <!-- The notepad: script.js flips the top page to show the next job title -->
+              <span class="notepad">
+                <span class="notepad-page" id="nextRole" aria-hidden="true">Waitress</span>
+                <span class="notepad-page" id="typed">Student</span>
+                <span class="notepad-rings"></span>
+              </span>
+            </h2>
+            <p class="lead">I study in college and enjoy solving the problems that come with them.</p>
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+              <button type="button" class="btn btn-primary btn-lg rounded-pill" data-bs-toggle="modal" data-bs-target="#contactModal">
+                <i class="bi bi-envelope" aria-hidden="true"></i> Contact Me
+              </button>
+              <a href="files/Anjali-Singh-CV.pdf" class="btn btn-outline-primary btn-lg rounded-pill" target="_blank" rel="noopener"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> My CV (PDF)</a>
+              <a href="#projects" class="btn btn-link btn-lg">View Projects</a>
+            </div>
+          </div>
+          <div class="col-md-5 align-self-end text-center">
+            <img src="images/me.png" alt="Photo of Anjali Singh" class="img-fluid hero-photo">
+          </div>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <div class="container d-flex flex-wrap justify-content-between gap-2 py-3">
+          <span>Open to graduate roles</span>
+          <span>Newbridge, Co. Kildare</span>
+          <a href="#about">Scroll to explore <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== STEP 6: ABOUT ME ========== -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <p>I am a Computing student with Cloud at Technological University Dublin, specialising in Cloud. I like coding, solving problems and learning new technologies.</p>
+            <p>I worked in technical support at Snow Technology, first as an intern and then full-time, where I saw how real customers use software every day. I am now looking for a graduate software development role where I can keep learning.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="card h-100 text-center fact-card">
+                  <div class="card-body px-1">
+                    <i class="bi bi-geo-alt fs-3" aria-hidden="true"></i>
+                    <p class="small mb-0">Newbridge, Kildare</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="card h-100 text-center fact-card">
+                  <div class="card-body px-1">
+                    <i class="bi bi-mortarboard fs-3" aria-hidden="true"></i>
+                    <p class="small mb-0">4th year, TU Dublin</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="card h-100 text-center fact-card">
+                  <div class="card-body px-1">
+                    <i class="bi bi-briefcase fs-3" aria-hidden="true"></i>
+                    <p class="small mb-0">Open to graduate roles</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+       <!-- ========== STEP 7: EDUCATION ========== -->
+    <section id="education" class="py-5">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <p><strong>BSc (Honours) in Computing with Cloud</strong> (Level 8)<br>Technological University Dublin, 2022 to present</p>
+
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="year1-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#year1" aria-controls="year1" aria-selected="true">Year 1</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="year2-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#year2" aria-controls="year2" aria-selected="false">Year 2</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="year3-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#year3" aria-controls="year3" aria-selected="false">Year 3</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="year4-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#year4" aria-controls="year4" aria-selected="false">Year 4</button>
+          </li>
+        </ul>
+
+        <div class="tab-content pt-3">
+          <div class="tab-pane fade show active" id="year1" role="tabpanel" aria-labelledby="year1-tab" tabindex="0">
+            <table class="table grades-table">
+              <caption>Year 1 module results</caption>
+              <thead>
+                <tr><th scope="col">Module</th><th scope="col" class="text-center">Grade</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Computer Architecture</td><td class="text-center">B</td></tr>
+                <tr><td>Critical Skills Development</td><td class="text-center">B+</td></tr>
+                <tr><td>Business &amp; Information Systems</td><td class="text-center">B</td></tr>
+                <tr><td>Discrete Mathematics 1</td><td class="text-center">C</td></tr>
+                <tr><td>Software Development 1</td><td class="text-center">C+</td></tr>
+                <tr><td>Visual Design &amp; User Experience</td><td class="text-center">B</td></tr>
+                <tr><td>Social Media Communications</td><td class="text-center">A</td></tr>
+                <tr><td>Database Fundamentals</td><td class="text-center">B</td></tr>
+                <tr><td>Operating Systems Fundamentals</td><td class="text-center">C+</td></tr>
+                <tr><td>Statistics</td><td class="text-center">B-</td></tr>
+                <tr><td>Software Development 2</td><td class="text-center">B-</td></tr>
+                <tr><td>Object Oriented Systems Analysis</td><td class="text-center">C</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="year2" role="tabpanel" aria-labelledby="year2-tab" tabindex="0">
+            <table class="table grades-table">
+              <caption>Year 2 module results</caption>
+              <thead>
+                <tr><th scope="col">Module</th><th scope="col" class="text-center">Grade</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Advanced Database Technologies</td><td class="text-center">C</td></tr>
+                <tr><td>Discrete Mathematics 2</td><td class="text-center">C+</td></tr>
+                <tr><td>Network Fundamentals</td><td class="text-center">C+</td></tr>
+                <tr><td>Software Quality Assurance and Testing</td><td class="text-center">C+</td></tr>
+                <tr><td>Software Development 3</td><td class="text-center">B-</td></tr>
+                <tr><td>Client-Side Web Development</td><td class="text-center">B</td></tr>
+                <tr><td>Database Admin &amp; Analysis</td><td class="text-center">C+</td></tr>
+                <tr><td>Management Science</td><td class="text-center">C+</td></tr>
+                <tr><td>Routing &amp; Switching Essentials</td><td class="text-center">C</td></tr>
+                <tr><td>Project</td><td class="text-center">C</td></tr>
+                <tr><td>Information Security</td><td class="text-center">D</td></tr>
+                <tr><td>Software Development 4</td><td class="text-center">D</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="year3" role="tabpanel" aria-labelledby="year3-tab" tabindex="0">
+            <table class="table grades-table">
+              <caption>Year 3 module results</caption>
+              <thead>
+                <tr><th scope="col">Module</th><th scope="col" class="text-center">Grade</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Data Analysis</td><td class="text-center">B+</td></tr>
+                <tr><td>Big Data Technologies</td><td class="text-center">D</td></tr>
+                <tr><td>Cloud Services and Distributed Computing</td><td class="text-center">B</td></tr>
+                <tr><td>Operating Systems</td><td class="text-center">D</td></tr>
+                <tr><td>Server-Side Web Development</td><td class="text-center">D</td></tr>
+                <tr><td>Experiential Learning (work placement)</td><td class="text-center">Pass</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="year4" role="tabpanel" aria-labelledby="year4-tab" tabindex="0">
+            <table class="table grades-table">
+              <caption>Year 4 module results</caption>
+              <thead>
+                <tr><th scope="col">Module</th><th scope="col" class="text-center">Grade</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Systems Operations &amp; Developing</td><td class="text-center">In progress</td></tr>
+                <tr><td>Data Visualisation</td><td class="text-center">In progress</td></tr>
+                <tr><td>Deep Learning and MLOps</td><td class="text-center">In progress</td></tr>
+                <tr><td>Enterprise Performance Architecture</td><td class="text-center">In progress</td></tr>
+                <tr><td>Private Cloud Architecture</td><td class="text-center">In progress</td></tr>
+                <tr><td>Cloud Final Year Project</td><td class="text-center">In progress</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+   <!-- ========== STEP 8: PROJECTS (cards are built in script.js) ========== -->
+    <section id="projects" class="py-5">
+      <div class="container">
+        <p class="eyebrow text-center">Projects</p>
+        <h2 class="section-title text-center">Pick a door. See what I built.</h2>
+
+        <!-- Each door is a button that filters the projects by year -->
+        <div class="doors row row-cols-2 row-cols-md-4 g-4 justify-content-center">
+          <div class="col">
+            <button type="button" class="door door-4" data-year="4" aria-label="Show 4th Year projects" aria-pressed="false">
+              <span class="door-inside"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+              <span class="door-panel">
+                <span class="door-plate">4th Year</span>
+                <span class="door-handle"></span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button type="button" class="door door-3" data-year="3" aria-label="Show 3rd Year projects" aria-pressed="false">
+              <span class="door-inside"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+              <span class="door-panel">
+                <span class="door-plate">3rd Year</span>
+                <span class="door-handle"></span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button type="button" class="door door-2" data-year="2" aria-label="Show 2nd Year projects" aria-pressed="false">
+              <span class="door-inside"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+              <span class="door-panel">
+                <span class="door-plate">2nd Year</span>
+                <span class="door-handle"></span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button type="button" class="door door-all" data-year="all" aria-label="Show All Projects" aria-pressed="false">
+              <span class="door-inside"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+              <span class="door-panel">
+                <span class="door-plate">All Projects</span>
+                <span class="door-handle"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div id="projectTools" class="d-flex flex-wrap gap-2 mt-5 mb-3">
+          <div class="btn-group" role="group" aria-label="Filter projects by year">
+            <button type="button" class="btn btn-outline-primary filter-btn active" data-year="all">All</button>
+            <button type="button" class="btn btn-outline-primary filter-btn" data-year="2">2nd Year</button>
+            <button type="button" class="btn btn-outline-primary filter-btn" data-year="3">3rd Year</button>
+            <button type="button" class="btn btn-outline-primary filter-btn" data-year="4">4th Year</button>
+          </div>
+          <label for="projectSearch" class="visually-hidden">Search projects</label>
+          <input type="search" id="projectSearch" class="form-control search-box" placeholder="Search e.g. JavaScript">
+        </div>
+        <p id="projectCount" class="text-body-secondary" aria-live="polite"></p>
+        <div id="projectList"></div>
+        <p class="text-center mt-4 mb-0"><a href="#projects" class="btn btn-outline-primary rounded-pill"><i class="bi bi-arrow-up" aria-hidden="true"></i> Back to the doors</a></p>
+      </div>
+    </section>
+
+
+     <!-- ========== STEP 9: EXPERIENCE (timeline) ========== -->
+    <section id="experience" class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <!-- Stays in place while the timeline scrolls. script.js rolls the year. -->
+            <div class="story-side">
+              <p class="eyebrow">Work placement and experience</p>
+              <h2 class="section-title">How I got here.</h2>
+              <div id="storyYear" class="story-year" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <ol class="timeline list-unstyled mb-0">
+              <li class="timeline-item" data-year="2026">
+                <span class="badge text-bg-secondary">2026</span>
+                <h3 class="h4 mt-2 mb-1">Final year</h3>
+                <p class="text-body-secondary">Technological University Dublin</p>
+                <ul>
+                  <li>Built deep learning models that tell fresh apples from rotten ones.</li>
+                  <li>Designed and coded this portfolio.</li>
+                </ul>
+              </li>
+              <li class="timeline-item" data-year="2025">
+                <span class="badge text-bg-secondary">Dec 2025 - Aug 2026</span>
+                <h3 class="h4 mt-2 mb-1">Technical Support <small>(full-time)</small></h3>
+                <p class="text-body-secondary">Snow Technology, Dublin</p>
+                <ul>
+                  <li>Advised clients by phone and email on payroll and attendance software, in clear steps for non-technical users.</li>
+                  <li>Passed complex faults to the development team, with steps to repeat them and SQL findings.</li>
+                  <li>Spotted recurring problems and wrote down the fixes, so they were solved faster next time.</li>
+                  <li>Supported new interns and team members.</li>
+                </ul>
+              </li>
+              <li class="timeline-item" data-year="2025">
+                <span class="badge text-bg-secondary">Feb 2025 - Aug 2025</span>
+                <h3 class="h4 mt-2 mb-1">Technical Support Intern <small>(work placement)</small></h3>
+                <p class="text-body-secondary">Snow Technology, Dublin</p>
+                <ul>
+                  <li>Supported clients using payroll and time attendance software, and managed their tickets in Salesforce.</li>
+                  <li>Configured and tested fingerprint and RFID devices, and fixed cloud sync problems using TeamViewer.</li>
+                  <li>Wrote SQL queries to check payroll and attendance data before payroll deadlines.</li>
+                  <li>Created user manuals and delivered training sessions for new clients.</li>
+                </ul>
+              </li>
+              <li class="timeline-item" data-year="2022">
+                <span class="badge text-bg-secondary">2022</span>
+                <h3 class="h4 mt-2 mb-1">Started my degree</h3>
+                <p class="text-body-secondary">Technological University Dublin</p>
+                <ul>
+                  <li>Began my BSc (Honours) in Computing.</li>
+                </ul>
+              </li>
+              <li class="timeline-item" data-year="2019">
+                <span class="badge text-bg-secondary">Nov 2019 - Present</span>
+                <h3 class="h4 mt-2 mb-1">Waitress</h3>
+                <p class="text-body-secondary">Jaipore Indian Restaurant</p>
+                <ul>
+                  <li>Managed tables, reservations and customer questions in a fast-paced restaurant.</li>
+                  <li>Worked with kitchen staff to deliver orders on time, and handled cash accurately.</li>
+                  <li>Co-led service with the head chef on busy nights such as St. Patrick's Day, Christmas and New Year.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+     <!-- ========== STEP 10: SKILLS AND ACHIEVEMENTS ========== -->
+    <section id="skills" class="py-5">
+      <div class="container">
+        <h2 class="section-title">Skills and Achievements</h2>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h3 class="h5">Technical skills</h3>
+            <p class="small text-body-secondary">Dark bar = my level. Thin line = graduate level. Grey bands = Beginner / Good / Expert.</p>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>HTML &amp; CSS</span><span>75 / 100</span></div>
+              <div class="bullet-graph" data-value="75" data-target="70" role="img" aria-label="HTML and CSS: 75 out of 100. Graduate level is 70.">
+                <div class="bullet-bar"></div>
+                <div class="bullet-target"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>Python &amp; Django</span><span>75 / 100</span></div>
+              <div class="bullet-graph" data-value="75" data-target="70" role="img" aria-label="Python and Django: 75 out of 100. Graduate level is 70.">
+                <div class="bullet-bar"></div>
+                <div class="bullet-target"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>SQL</span><span>75 / 100</span></div>
+              <div class="bullet-graph" data-value="75" data-target="70" role="img" aria-label="SQL: 75 out of 100. Graduate level is 70.">
+                <div class="bullet-bar"></div>
+                <div class="bullet-target"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>Java</span><span>65 / 100</span></div>
+              <div class="bullet-graph" data-value="65" data-target="70" role="img" aria-label="Java: 65 out of 100. Graduate level is 70.">
+                <div class="bullet-bar"></div>
+                <div class="bullet-target"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>JavaScript</span><span>65 / 100</span></div>
+              <div class="bullet-graph" data-value="65" data-target="70" role="img" aria-label="JavaScript: 65 out of 100. Graduate level is 70.">
+                <div class="bullet-bar"></div>
+                <div class="bullet-target"></div>
+              </div>
+            </div>
+
+            <h3 class="h5 mt-4">Tools I use</h3>
+            <p>Git, GitHub, Microsoft Azure, Google Cloud, Linux, Bash, Azure DevOps, Salesforce, VS Code, IntelliJ IDEA and PyCharm.</p>
+
+            <h3 class="h5 mt-4">Soft skills</h3>
+            <span class="badge rounded-pill text-bg-secondary">Teamwork</span>
+            <span class="badge rounded-pill text-bg-secondary">Leadership</span>
+            <span class="badge rounded-pill text-bg-secondary">Communication</span>
+            <span class="badge rounded-pill text-bg-secondary">Problem solving</span>
+            <span class="badge rounded-pill text-bg-secondary">Time management</span>
+          </div>
+
+          <div class="col-lg-5">
+            <h3 class="h5">Achievements</h3>
+            <ul class="list-group achievements">
+              <li class="list-group-item"><i class="bi bi-trophy me-2" aria-hidden="true"></i>Ranked 3rd in the Oracle RAD Hackathon, team event (2024)</li>
+              <li class="list-group-item"><i class="bi bi-award me-2" aria-hidden="true"></i>YSI Speak Out award for group artistic performance (2020)</li>
+              <li class="list-group-item"><i class="bi bi-cash-coin me-2" aria-hidden="true"></i>Won €750 funding for our project idea at YSI Den (2020)</li>
+              <li class="list-group-item"><i class="bi bi-patch-check me-2" aria-hidden="true"></i>Completed CSI and CPR training certification (2019)</li>
+              <li class="list-group-item"><i class="bi bi-trophy me-2" aria-hidden="true"></i>Ranked 2nd in the BT Young Science &amp; Technology competition (2018)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+      <!-- ========== STEP 11: CONTACT ========== -->
+    <section id="contact" class="py-5" data-bs-theme="dark">
+      <div class="container">
+        <p class="eyebrow">Contact me</p>
+        <h2 class="section-title">Got a role for me?</h2>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <p>I am open to graduate software roles. The quickest way to reach me is email.</p>
+            <ul class="list-unstyled contact-list">
+              <li class="mb-2"><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="mailto:anjalisingh310828@gmail.com">anjalisingh310828@gmail.com</a></li>
+              <li class="mb-2"><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="tel:+353892359080">+353 89 235 9080</a></li>
+              <li class="mb-2"><i class="bi bi-linkedin me-2" aria-hidden="true"></i><a href="https://www.linkedin.com/in/annjali-singh" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li class="mb-2"><i class="bi bi-github me-2" aria-hidden="true"></i><a href="https://github.com/AnjaliSingh3110" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#contactModal">Show my contact card</button>
+              <a href="files/Anjali-Singh-CV.pdf" class="btn btn-outline-primary" target="_blank" rel="noopener">My CV (PDF)</a>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <form id="contactForm" novalidate>
+              <p class="small text-body-secondary">Fields marked <span class="text-danger">*</span> are required.</p>
+              <div class="mb-3">
+                <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+                <input type="text" id="name" class="form-control" autocomplete="name" aria-describedby="nameError" required>
+                <div id="nameError" class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                <input type="email" id="email" class="form-control" autocomplete="email" aria-describedby="emailError" required>
+                <div id="emailError" class="invalid-feedback">Please enter an email like name@example.com.</div>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Message <span class="text-danger">*</span></label>
+                <textarea id="message" class="form-control" rows="4" minlength="10" aria-describedby="messageHint messageError" required></textarea>
+                <div id="messageError" class="invalid-feedback">Please write a message of at least 10 characters.</div>
+                <div id="messageHint" class="form-text">At least 10 characters.</div>
+              </div>
+              <button type="submit" id="sendBtn" class="btn btn-primary">
+                <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                <span class="btn-text">Send message</span>
+              </button>
+              <div id="formStatus" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== STEP 12: HOBBIES ========== -->
+    <section id="hobbies" class="py-5">
+      <div class="container">
+        <h2 class="section-title">Hobbies and Interests</h2>
+        <div class="row row-cols-2 row-cols-md-4 g-4 text-center">
+          <div class="col">
+            <div class="card h-100 hobby-card">
+              <div class="card-body">
+                <i class="bi bi-activity fs-1" aria-hidden="true"></i>
+                <h3 class="h6">Badminton</h3>
+                <p class="small mb-0">I play every week at the university sessions.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 hobby-card">
+              <div class="card-body">
+                <i class="bi bi-music-note-beamed fs-1" aria-hidden="true"></i>
+                <h3 class="h6">Performing</h3>
+                <p class="small mb-0">My group won a YSI Speak Out award for our performance.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 hobby-card">
+              <div class="card-body">
+                <i class="bi bi-people fs-1" aria-hidden="true"></i>
+                <h3 class="h6">Community</h3>
+                <p class="small mb-0">I helped run a Culture Day and its fundraising bake sale.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 hobby-card">
+              <div class="card-body">
+                <i class="bi bi-translate fs-1" aria-hidden="true"></i>
+                <h3 class="h6">Languages</h3>
+                <p class="small mb-0">I speak English and Hindi, and I am learning French.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-dark text-light py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <small>&copy; <span id="year"></span> Anjali Singh. Built with Bootstrap 5.</small>
+      <div>
+        <a href="https://github.com/AnjaliSingh3110" class="text-light fs-4 p-2" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/annjali-singh" class="text-light fs-4 p-2" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" class="btn btn-primary rounded-circle shadow" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+
+  <!-- ========== CONTACT MODAL (pop-up) ========== -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="contactModalTitle">Contact Anjali Singh</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body contact-list">
+          <p>
+            <i class="bi bi-envelope me-2" aria-hidden="true"></i><span id="modalEmail">anjalisingh310828@gmail.com</span>
+            <button type="button" id="copyEmailBtn" class="btn btn-sm btn-outline-secondary ms-1"><i class="bi bi-clipboard" aria-hidden="true"></i> <span class="copy-text" aria-live="polite">Copy</span></button>
+          </p>
+          <p><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="tel:+353892359080">+353 89 235 9080</a></p>
+          <p><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Newbridge, Co. Kildare</p>
+          <p class="mb-0"><i class="bi bi-linkedin me-2" aria-hidden="true"></i><a href="https://www.linkedin.com/in/annjali-singh" target="_blank" rel="noopener">linkedin.com/in/annjali-singh</a></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="mailto:anjalisingh310828@gmail.com" class="btn btn-primary">Email me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
